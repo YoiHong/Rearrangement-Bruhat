@@ -1,0 +1,18 @@
+{
+  "id": "proposed_ch06_diction_v1",
+  "model": "speech-2.8-hd",
+  "voice_id": "male-qn-daxuesheng",
+  "speed": 1.0,
+  "volume": 1.0,
+  "pitch": 0,
+  "language_boost": "Chinese",
+  "segments": [
+    {
+      "id": "ch06_diction",
+      "text": "这样的交叉有几对，这个排列的长度就是几。",
+      "display_text": "这样的交叉有几对，这个排列的长度就是几。",
+      "pause_after": 0,
+      "visual": "保持交叉图及长度标记，替换“数一共有几对”所在的短句。"
+    }
+  ]
+}

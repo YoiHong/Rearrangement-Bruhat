@@ -1,0 +1,53 @@
+# ── 1. 密钥：任何情况下都不提交 ─────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# ── 2. 系统垃圾与本地环境 ───────────────────────
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── 3. 生成物、缓存与媒体（体积大 / 可重建） ─────
+output/
+tmp/
+media/
+*.mp3
+*.wav
+*.mp4
+*.mov
+*.webm
+
+# ── 4. LaTeX 中间文件 ──────────────────────────
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+*.fls
+*.fdb_latexmk
+
+# ── 5. 制作过程文档：不公开 ─────────────────────
+# 这些路径带目录前缀，以后改目录名时前缀必须同步改，
+# 否则规则静默失效，文档会被提交上去。
+/交接说明.md
+/审核说明.md
+/视频制作建议.md
+/AGENTS.md
+/旁白稿_v1.md
+/animations/粗剪说明.md
+/voiceover/精修说明.md
+/sample/
+
+# ── 6. 版权未定的本地参考论文 ───────────────────
+/criterion_Bruhat.pdf
+/Vince-RearrangementInequalityPermutahedron-1990.pdf

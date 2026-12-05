@@ -1,0 +1,47 @@
+{
+  "id": "sample_v05",
+  "model": "speech-2.8-hd",
+  "voice_id": "male-qn-daxuesheng",
+  "speed": 1.0,
+  "pitch": 0,
+  "volume": 1.0,
+  "language_boost": "Chinese",
+  "segments": [
+    {
+      "id": "choose_weights",
+      "text": "既然什么样的有序数组都能选，那就选一种特别简单的：前面全是零，后面全是一。",
+      "pause_after": 0.8,
+      "visual": "显示两组零、零、一、一；第一组对应列，第二组对应行。"
+    },
+    {
+      "id": "both_one",
+      "text": "现在，一个点要对配对和贡献一，它对应的两个数就必须都是一。只要有一边是零，它的贡献就是零。",
+      "pause_after": 0.5,
+      "visual": "高亮值为一的行与列，再显出右下矩形。"
+    },
+    {
+      "id": "count_southeast",
+      "text": "所以，总和正好等于右下角矩形里的点数。",
+      "pause_after": 0.8,
+      "visual": "保持右下区域高亮，让观众数点。"
+    },
+    {
+      "id": "example",
+      "text": "比如还是三、一、二、四，把两条分界线都放在第二个位置后面。右下角只有一个点，配对和就是一。",
+      "pause_after": 1.0,
+      "visual": "列置换矩阵：第 i 列、第 w(i) 行放点；p=q=2，突出右下唯一的点。"
+    },
+    {
+      "id": "inclusion_exclusion",
+      "text": "一共有四个点。删掉上方两行，就删掉了两个点；再删掉左边两列，又删掉了两个。不过左上角那些点被删了两次，要补回来一次。",
+      "pause_after": 0.8,
+      "visual": "依次遮住前 p 行、前 q 列，然后恢复左上交集。"
+    },
+    {
+      "id": "identity",
+      "text": "所以，右下角的点数，就是四减二减二，再加一，等于一。",
+      "pause_after": 1.0,
+      "visual": "显示 1=4-2-2+1，再过渡到 F=n-p-q+R_w(p,q)。"
+    }
+  ]
+}

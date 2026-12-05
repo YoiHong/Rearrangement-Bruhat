@@ -1,0 +1,18 @@
+{
+  "id": "proposed_ch10_diction_v1",
+  "model": "speech-2.8-hd",
+  "voice_id": "male-qn-daxuesheng",
+  "speed": 1.0,
+  "volume": 1.0,
+  "pitch": 0,
+  "language_boost": "Chinese",
+  "segments": [
+    {
+      "id": "ch10_diction",
+      "text": "竖线右边填一，横线下边填一。两排还是从小到大。右下角有几个点，配对和就是几。",
+      "display_text": "竖线右边填一，横线下边填一。两排还是从小到大。右下角有几个点，配对和就是几。",
+      "pause_after": 0,
+      "visual": "沿用横竖分界线和右下角点阵；替换作者标记的两句连续原声。"
+    }
+  ]
+}

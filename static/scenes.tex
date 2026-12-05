@@ -1,0 +1,203 @@
+\begin{scene}{V01}{一个排列，就是一次配对}{上轨是位置 $i$，下轨是值 $j$；第 $i$ 条线连到 $w(i)$。颜色跟随上轨出发的线。}
+  \foreach \vals/\word/\len/\xx/\yy in {
+    {1,2,3}/123/0/2.0/9.8,
+    {1,3,2}/132/1/11.9/9.8,
+    {2,1,3}/213/1/21.8/9.8,
+    {2,3,1}/231/2/2.0/3.5,
+    {3,1,2}/312/2/11.9/3.5,
+    {3,2,1}/321/3/21.8/3.5} {
+      \node[font=\Large] at ({\xx+2.1},{\yy+3.3}) {$w=\word$};
+      \PermDiagram{\xx}{\yy}{\vals}{2.1}{2.2}{\normalsize}
+      \node[font=\large] at ({\xx+2.1},{\yy-1.05}) {$\ell(w)=\len$};
+  }
+  \node[caption] at (14.8,.8) {逆序数数的是交叉的线对，而不是重合位置的几何交点；曲线已轻微扰动，避免三线共点。};
+\end{scene}
+
+\begin{scene}{V02}{谁更大？换一组数，答案就变了}{固定两个排列，只改变非降数组；比较是否对所有数组成立，才是我们的问题。}
+  \node[font=\Large] at (6.1,12.9) {$u=132$};
+  \node[font=\Large] at (22.1,12.9) {$v=213$};
+  \PermDiagram{3.9}{8.75}{1,3,2}{2.2}{2.7}{\large}
+  \PermDiagram{19.9}{8.75}{2,1,3}{2.2}{2.7}{\large}
+  \fill[Mint] (1.3,5.2) rectangle (28.3,7.2);
+  \node[anchor=west,font=\Large] at (2,6.2) {$a=b=(0,0,1)$};
+  \node[font=\Large] at (18.8,6.2)
+    {$F_{a,b}(u)=0\quad <\quad 1=F_{a,b}(v)$};
+  \fill[Gold] (1.3,2.45) rectangle (28.3,4.45);
+  \node[anchor=west,font=\Large] at (2,3.45) {$a=b=(0,1,1)$};
+  \node[font=\Large] at (18.8,3.45)
+    {$F_{a,b}(u)=2\quad >\quad 1=F_{a,b}(v)$};
+  \node[font=\Large] at (14.8,1.1)
+    {$132\not\le_F 213\qquad\text{且}\qquad213\not\le_F132$};
+\end{scene}
+
+\begin{scene}{V03}{交换两个位置：总和下降，长度上升}{采用 $(uv)(i)=u(v(i))$；右乘 $t=(i\ j)$ 交换 $w$ 的位置 $i,j$，不是交换两个值。}
+  \node[font=\Large] at (5.15,12.75) {$w=3124,\quad\ell(w)=2$};
+  \node[font=\Large] at (23.15,12.75) {$wt=3421,\quad\ell(wt)=5$};
+  \PermDiagram{2.6}{8.65}{3,1,2,4}{1.7}{2.7}{\large}
+  \PermDiagram{20.6}{8.65}{3,4,2,1}{1.7}{2.7}{\large}
+  \draw[-{Stealth[length=4mm]},line width=1.5pt,Ink] (11.2,10.05)--(17.9,10.05);
+  \node[font=\Large] at (14.55,10.8) {$t=(2\ 4)$};
+  \node[caption] at (14.55,9.1) {长度增加 $3$：不是覆盖};
+  \node[font=\Large] at (14.8,6.55)
+    {$F_{a,b}(3124)-F_{a,b}(3421)=(a_4-a_2)(b_4-b_1)\ge0$};
+  \node[font=\normalsize,text=Muted] at (14.8,5.35)
+    {同一个比较，可以拆成三步覆盖；并不要求每次都只交换相邻位置。};
+  \foreach \word/\len/\xx in {3124/2/4,3214/3/11.2,3241/4/18.4,3421/5/25.6} {
+    \node[permnode] at (\xx,3.2) {$\word$};
+    \node[caption] at (\xx,2.25) {$\ell=\len$};
+  }
+  \foreach \xa/\xb/\lab in {5/10.2/{(2\ 3)},12.2/17.4/{(3\ 4)},19.4/24.6/{(2\ 3)}} {
+    \draw[-{Stealth[length=3mm]},line width=1pt,Wire2] (\xa,3.2)--(\xb,3.2);
+    \node[caption] at ({(\xa+\xb)/2},3.95) {$\lab$};
+  }
+  \node[caption] at (14.8,.8)
+    {注意：长度增加不意味着原来的逆序对全部保留。例如位置对 $(1,2)$ 在直接换位后不再是逆序。};
+\end{scene}
+
+\begin{scene}{V04}{把六个排列放回强 Bruhat 序}{边只连接覆盖关系。能一路向上走到，才表示可比；单纯画得更高并不充分。}
+  \coordinate (p123) at (14.8,2);
+  \coordinate (p132) at (7.2,5.4);
+  \coordinate (p213) at (22.4,5.4);
+  \coordinate (p231) at (7.2,8.8);
+  \coordinate (p312) at (22.4,8.8);
+  \coordinate (p321) at (14.8,12.2);
+  \foreach \aa/\bb in {123/132,123/213,132/231,132/312,213/231,213/312,231/321,312/321} {
+    \draw[hasseedge] (p\aa)--(p\bb);
+  }
+  \MiniPerm{14.8}{2}{1,2,3}{123}{0}
+  \MiniPerm{7.2}{5.4}{1,3,2}{132}{1}
+  \MiniPerm{22.4}{5.4}{2,1,3}{213}{1}
+  \MiniPerm{7.2}{8.8}{2,3,1}{231}{2}
+  \MiniPerm{22.4}{8.8}{3,1,2}{312}{2}
+  \MiniPerm{14.8}{12.2}{3,2,1}{321}{3}
+  \draw[-{Stealth[length=3mm]},line width=.8pt,Muted] (1.45,1)--(1.45,13.25);
+  \foreach \kk in {0,1,2,3} {
+    \draw[Muted] (1.3,{2+3.4*\kk})--(1.6,{2+3.4*\kk});
+    \node[anchor=east,font=\normalsize] at (1.15,{2+3.4*\kk}) {$\kk$};
+  }
+  \node[rotate=90,font=\large] at (.4,7.2) {$\ell(w)$};
+  \node[anchor=west,font=\normalsize,text=Wire1,align=left] at (24.95,10.6)
+    {向上走\\$F_{a,b}$ 不增};
+  \node[caption] at (14.8,.35) {$6$ 个排列，$8$ 条覆盖关系。$132$ 与 $213$ 之间不存在向上的路径。};
+\end{scene}
+
+\begin{scene}{V05}{用零和一，把点积变成数点}{列置换矩阵 $P_w=\sum_i E_{w(i),i}$：第 $i$ 列、第 $w(i)$ 行放点。行从上往下，列从左往右。}
+  \begin{scope}[shift={(3.2,3)}]
+    \fill[Mint] (0,3.8) rectangle (3.8,7.6);
+    \fill[Gold] (3.8,0) rectangle (7.6,3.8);
+    \foreach \kk in {0,...,4} {
+      \draw[Rail] ({1.9*\kk},0)--({1.9*\kk},7.6);
+      \draw[Rail] (0,{1.9*\kk})--(7.6,{1.9*\kk});
+    }
+    \foreach \kk in {1,...,4} {
+      \node[font=\large] at ({(\kk-.5)*1.9},8.15) {$\kk$};
+      \node[font=\large] at (-.65,{(4.5-\kk)*1.9}) {$\kk$};
+    }
+    \foreach \val [count=\ii] in {3,1,2,4} {
+      \fill[Wire\ii] ({(\ii-.5)*1.9},{(4.5-\val)*1.9}) circle (6pt);
+    }
+    \draw[dashed,line width=1.3pt,Ink] (-.2,3.8)--(7.8,3.8);
+    \draw[dashed,line width=1.3pt,Ink] (3.8,-.2)--(3.8,7.8);
+    \node[anchor=west,font=\large] at (8,3.8) {$p=2$};
+    \node[anchor=south,font=\large] at (3.8,8.65) {$q=2$};
+    \node[font=\Large] at (3.8,-1.2) {$w=3124$};
+  \end{scope}
+  \node[anchor=west,font=\Large] at (16.1,11.7) {$a=b=(0,0,1,1)$};
+  \node[anchor=west,font=\large] at (16.1,9.9)
+    {$\color{Wire4}F_{a,b}(w)=\#\{i>2:w(i)>2\}=1$};
+  \node[anchor=west,font=\large] at (16.1,8.35)
+    {$\color{Wire1}R_w(2,2)=\#\{i\le2:w(i)\le2\}=1$};
+  \node[anchor=west,font=\Large] at (16.1,6.25) {$1=4-2-2+1$};
+  \node[anchor=west,font=\Large] at (16.1,4.35)
+    {$F_{a,b}(w)=n-p-q+R_w(p,q)$};
+  \node[anchor=west,font=\normalsize,text=Muted,align=left] at (16.1,2.45)
+    {$R_w(p,q)=\#\{i\le q:w(i)\le p\}$。\\黄色数右下角，绿色数左上角；\\阶跃权重：$a_i=\mathbf1_{i>q}$，$b_j=\mathbf1_{j>p}$。};
+  \node[caption] at (14.8,.8)
+    {对所有阶跃权重比较配对和，就能逐个检查所有 $R_w(p,q)$，进而使用经典秩判据。};
+\end{scene}
+
+\begin{scene}{V06}{可选彩蛋：排列图不是辫图}{辫图记录上下穿越。只记录每条线的出发点和终点，才得到排列；这个过程会丢失信息。}
+  \node[font=\Large] at (5.2,12.7) {恒等排列的配对};
+  \node[font=\Large] at (14.8,12.7) {恒等辫};
+  \node[font=\Large] at (24.4,12.7) {两次同向交叉};
+  \PermDiagram{3.2}{6.2}{1,2,3}{2}{4.8}{\large}
+  \BraidDiagram{12.8}{6.2}{0}{2}{4.8}{1}
+  \BraidDiagram{22.4}{6.2}{1,1}{2}{4.8}{2}
+  \node[font=\Large] at (5.2,4.95) {$123$};
+  \node[font=\Large] at (14.8,4.95) {$1\in B_3$};
+  \node[font=\Large] at (24.4,4.95) {$\sigma_1^2\ne1\in B_3$};
+  \node[font=\Large] at (14.8,3.2) {$B_3\longrightarrow S_3:\qquad \sigma_1^2\longmapsto123$};
+  \node[caption] at (14.8,1.7)
+    {右图每层均由该层左上方的线从上方穿过；两次同向交叉不是一次交叉和它的逆。};
+  \node[caption] at (14.8,.8)
+    {本页不用于定义 Bruhat 序，可从正片删去。不能用一张带交叉的图，就把排列与辫视为同一个对象。};
+\end{scene}
+
+\begin{scene}{V07}{从 $S_3$ 到 $S_4$：同一个问题，更丰富的偏序}{沿用所提供的 $S_4$ 示例布局；秩标尺与各层严格对齐。珊瑚色标出 V03 的三步覆盖链。}
+  \begin{scope}[shift={(14.5,1.55)},x=2.8cm,y=1.5cm]
+    \coordinate (c1234) at (0,0);
+    \coordinate (c1243) at (1.32035,1);
+    \coordinate (c1324) at (0,1);
+    \coordinate (c2134) at (-1.32035,1);
+    \coordinate (c1342) at (2.64069,2);
+    \coordinate (c1423) at (1.32035,2);
+    \coordinate (c2143) at (0,2);
+    \coordinate (c2314) at (-1.32035,2);
+    \coordinate (c3124) at (-2.64069,2);
+    \coordinate (c1432) at (3.30087,3);
+    \coordinate (c2341) at (1.98053,3);
+    \coordinate (c2413) at (.66018,3);
+    \coordinate (c3142) at (-.66018,3);
+    \coordinate (c3214) at (-1.98053,3);
+    \coordinate (c4123) at (-3.30087,3);
+    \coordinate (c2431) at (2.64069,4);
+    \coordinate (c3241) at (1.32035,4);
+    \coordinate (c3412) at (0,4);
+    \coordinate (c4132) at (-1.32035,4);
+    \coordinate (c4213) at (-2.64069,4);
+    \coordinate (c3421) at (1.32035,5);
+    \coordinate (c4231) at (0,5);
+    \coordinate (c4312) at (-1.32035,5);
+    \coordinate (c4321) at (0,6);
+    \foreach \aa/\bb in {
+      1234/2134,1234/1324,1234/1243,
+      1243/2143,1243/1423,1243/1342,
+      1324/3124,1324/2314,1324/1423,1324/1342,
+      1342/3142,1342/2341,1342/1432,
+      1423/4123,1423/2413,1423/1432,
+      1432/4132,1432/3412,1432/2431,
+      2134/3124,2134/2314,2134/2143,
+      2143/4123,2143/3142,2143/2413,2143/2341,
+      2314/3214,2314/2413,2314/2341,
+      2341/3241,2341/2431,
+      2413/4213,2413/3412,2413/2431,
+      2431/4231,2431/3421,
+      3124/4123,3124/3214,3124/3142,
+      3142/4132,3142/3412,3142/3241,
+      3214/4213,3214/3412,3214/3241,
+      3241/4231,3241/3421,
+      3412/4312,3412/3421,
+      3421/4321,
+      4123/4213,4123/4132,
+      4132/4312,4132/4231,
+      4213/4312,4213/4231,
+      4231/4321,4312/4321} {
+      \draw[hasseedge,line width=.65pt] (c\aa)--(c\bb);
+    }
+    \foreach \aa/\bb in {3124/3214,3214/3241,3241/3421} {
+      \draw[Wire2,line width=1.8pt] (c\aa)--(c\bb);
+    }
+    \foreach \word in {1234,1243,1324,1342,1423,1432,2134,2143,
+      2314,2341,2413,2431,3124,3142,3214,3241,3412,3421,
+      4123,4132,4213,4231,4312,4321} {
+      \node[permnode] at (c\word) {$\word$};
+    }
+    \draw[-{Stealth[length=3mm]},Muted] (4.1,-.35)--(4.1,6.45);
+    \foreach \kk in {0,...,6} {
+      \draw[Muted] (4.04,\kk)--(4.16,\kk);
+      \node[anchor=west,font=\normalsize] at (4.22,\kk) {$\kk$};
+    }
+    \node[rotate=90,font=\large] at (4.7,3) {$\ell(w)$};
+  \end{scope}
+  \node[caption] at (14.8,.45) {$24$ 个排列，$58$ 条覆盖关系。层高表示长度，不代表固定某组数组时的配对和。};
+\end{scene}

@@ -1,0 +1,100 @@
+\definecolor{Ink}{HTML}{20272B}
+\definecolor{Muted}{HTML}{59636B}
+\definecolor{Rail}{HTML}{CED4D7}
+\definecolor{Wire1}{HTML}{007F82}
+\definecolor{Wire2}{HTML}{D54B3D}
+\definecolor{Wire3}{HTML}{9167B0}
+\definecolor{Wire4}{HTML}{B98000}
+\definecolor{Mint}{HTML}{E1F2EE}
+\definecolor{Gold}{HTML}{FFF0C5}
+\definecolor{Paper}{HTML}{FFFFFF}
+\tikzset{
+  every node/.style={text=Ink},
+  wire/.style={line width=1.8pt,line cap=round,line join=round},
+  caption/.style={font=\small,text=Muted,align=center},
+  hasseedge/.style={draw=Rail,line width=1pt},
+  permnode/.style={draw=Rail,fill=white,line width=.7pt,
+    inner sep=4pt,minimum width=17mm,font=\large},
+}
+
+% All scenes use the same fixed 16:9 review canvas.
+\newenvironment{scene}[3]{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \path[use as bounding box] (0,0) rectangle (29.6,16.2);
+    \fill[Paper] (0,0) rectangle (29.6,16.2);
+    \node[anchor=west,font=\small,text=Muted] at (.6,15.65) {#1 \quad / \quad 静态分镜};
+    \node[anchor=west,font=\LARGE\bfseries] at (.6,14.8) {#2};
+    \node[anchor=west,font=\small,text=Muted] at (.6,14.05) {#3};
+}{\end{tikzpicture}\newpage}
+
+% Top input i connects to bottom value w(i). Color belongs to the input.
+% A small deterministic perturbation separates the triple crossing of 321.
+\newcommand{\PermDiagram}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \edef\permlist{#3}
+    \foreach \val [count=\permcount] in \permlist {\xdef\pn{\permcount}}
+    \pgfmathsetmacro{\pw}{(\pn-1)*#4}
+    \draw[Rail,line width=.7pt] (-.35,#5)--(\pw+.35,#5);
+    \draw[Rail,line width=.7pt] (-.35,0)--(\pw+.35,0);
+    \foreach \val [count=\ii] in \permlist {
+      \draw[wire,draw=Wire\ii] plot[domain=0:1,samples=45]
+        ({(\ii-1)*#4*(1-\x)+(\val-1)*#4*\x
+             +.075*(\ii-\val)*(\ii-\val)*sin(180*\x)}, {#5*(1-\x)});
+    }
+    \foreach \ii in {1,...,\pn} {
+      \fill[Wire\ii] ({(\ii-1)*#4},#5) circle (2.5pt);
+      \fill[Ink] ({(\ii-1)*#4},0) circle (2.1pt);
+      \node[above=5pt,font=#6] at ({(\ii-1)*#4},#5) {$\ii$};
+      \node[below=5pt,font=#6] at ({(\ii-1)*#4},0) {$\ii$};
+    }
+  \end{scope}
+}
+
+\newcommand{\MiniPerm}[5]{%
+  \node[draw=Rail,fill=white,line width=.7pt,minimum width=4.8cm,
+    minimum height=2.65cm] at (#1,#2) {};
+  \node[font=\large] at (#1,{#2+1.02}) {$#4$};
+  \PermDiagram{#1-1.05}{#2-.35}{#3}{1.05}{.65}{\scriptsize}
+  \node[caption] at (#1,{#2-1.08}) {$\ell=#5$};
+}
+
+% Positive braid word read from top to bottom. Upper-left strand passes over.
+% The local color array tracks strand identity, not current slot.
+\newcommand{\BraidDiagram}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \ii in {1,...,3} {
+      \expandafter\xdef\csname strand\ii\endcsname{\ii}
+      \node[above=5pt,font=\large] at ({(\ii-1)*#4},#5) {$\ii$};
+      \node[below=5pt,font=\large] at ({(\ii-1)*#4},0) {$\ii$};
+      \fill[Ink] ({(\ii-1)*#4},#5) circle(2.2pt);
+      \fill[Ink] ({(\ii-1)*#4},0) circle(2.2pt);
+    }
+    \foreach \gen [count=\kk] in {#3} {
+      \pgfmathsetmacro{\yt}{#5-(\kk-1)*#5/#6}
+      \pgfmathsetmacro{\yb}{#5-\kk*#5/#6}
+      \ifnum\gen=0
+        \foreach \ii in {1,...,3} {
+          \edef\cid{\csname strand\ii\endcsname}
+          \draw[wire,Wire\cid] ({(\ii-1)*#4},\yt)--({(\ii-1)*#4},\yb);
+        }
+      \else
+        \pgfmathtruncatemacro{\rightslot}{\gen+1}
+        \edef\leftcolor{\csname strand\gen\endcsname}
+        \edef\rightcolor{\csname strand\rightslot\endcsname}
+        \foreach \ii in {1,...,3} {
+          \ifnum\ii=\gen\else\ifnum\ii=\rightslot\else
+            \edef\cid{\csname strand\ii\endcsname}
+            \draw[wire,Wire\cid] ({(\ii-1)*#4},\yt)--({(\ii-1)*#4},\yb);
+          \fi\fi
+        }
+        \draw[wire,Wire\rightcolor] ({\gen*#4},\yt)
+          --({(\gen-1)*#4},\yb);
+        \draw[wire,Wire\leftcolor,
+          preaction={draw=white,line width=5.8pt}]
+          ({(\gen-1)*#4},\yt)--({\gen*#4},\yb);
+        \expandafter\xdef\csname strand\gen\endcsname{\rightcolor}
+        \expandafter\xdef\csname strand\rightslot\endcsname{\leftcolor}
+      \fi
+    }
+  \end{scope}
+}
